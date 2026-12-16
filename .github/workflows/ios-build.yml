@@ -13,8 +13,12 @@ jobs:
 
       - name: Restore Delfino images
         run: |
+          mkdir -p DelfinoReloj/Assets.xcassets/AppIcon.appiconset DelfinoReloj/Assets.xcassets/delfino.imageset
           base64 -D -i assets-encoded/icon-1024.png.b64 -o DelfinoReloj/Assets.xcassets/AppIcon.appiconset/icon-1024.png
           base64 -D -i assets-encoded/delfino.png.b64 -o DelfinoReloj/Assets.xcassets/delfino.imageset/delfino.png
+          printf '%s' '{"info":{"author":"xcode","version":1}}' > DelfinoReloj/Assets.xcassets/Contents.json
+          printf '%s' '{"images":[{"filename":"icon-1024.png","idiom":"iphone","scale":"1x","size":"1024x1024"},{"filename":"icon-1024.png","idiom":"ios-marketing","scale":"1x","size":"1024x1024"}],"info":{"author":"xcode","version":1}}' > DelfinoReloj/Assets.xcassets/AppIcon.appiconset/Contents.json
+          printf '%s' '{"images":[{"filename":"delfino.png","idiom":"universal","scale":"1x"}],"info":{"author":"xcode","version":1}}' > DelfinoReloj/Assets.xcassets/delfino.imageset/Contents.json
 
       - name: Install XcodeGen
         run: brew install xcodegen
