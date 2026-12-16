@@ -1,0 +1,25 @@
+name: DelfinoReloj
+options:
+  bundleIdPrefix: py.kstudio
+  deploymentTarget:
+    iOS: "16.0"
+targets:
+  DelfinoReloj:
+    type: application
+    platform: iOS
+    sources:
+      - DelfinoReloj
+    info:
+      path: DelfinoReloj/Info.plist
+      properties:
+        CFBundleDisplayName: Delfino
+        NSBluetoothAlwaysUsageDescription: Delfino usa Bluetooth para conectarse a tu reloj Ultra y mostrar mensajes en su pantalla.
+        UILaunchStoryboardName: ""
+        UIApplicationSceneManifest:
+          UIApplicationSupportsMultipleScenes: false
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: py.kstudio.delfinoreloj
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        TARGETED_DEVICE_FAMILY: "1"
+        SWIFT_VERSION: "5.0"
